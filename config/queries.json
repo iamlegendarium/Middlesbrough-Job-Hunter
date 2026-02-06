@@ -1,0 +1,12 @@
+{
+  "location": "Middlesbrough",
+  "keywords": [
+    "care",
+    "security",
+    "sales",
+    "support"
+  ],
+  "radiusKm": 40,
+  "maxAgeDays": 14,
+  "maxResults": 500
+}

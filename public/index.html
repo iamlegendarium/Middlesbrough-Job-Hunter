@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Middlesbrough Job Hunter</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Middlesbrough Job Hunter</h1>
+      <p class="sub">Local job finder, tracker, and reminders (no hosting required).</p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <div class="toolbar">
+          <input id="search" type="text" placeholder="Search title, company, keyword" />
+          <button id="refresh">Refresh feeds</button>
+        </div>
+        <div class="meta" id="lastFetch">Last fetch: not yet</div>
+        <div id="jobs" class="grid"></div>
+      </section>
+
+      <section class="panel">
+        <h2>My Tracker</h2>
+        <div class="toolbar">
+          <input id="manualTitle" type="text" placeholder="Add job title manually" />
+          <input id="manualCompany" type="text" placeholder="Company" />
+          <input id="manualLink" type="text" placeholder="Job link (optional)" />
+          <button id="manualAdd" class="secondary">Add</button>
+        </div>
+        <div class="toolbar">
+          <button id="clearAll" class="secondary">Delete all tracked</button>
+        </div>
+        <div id="applications" class="stack"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Settings</h2>
+        <div class="settings">
+          <label>Location <input id="cfgLocation" type="text" /></label>
+          <label>Keywords (comma) <input id="cfgKeywords" type="text" /></label>
+          <label>Radius km <input id="cfgRadius" type="number" min="1" /></label>
+          <label>Max age days <input id="cfgMaxAge" type="number" min="1" /></label>
+          <label>Max results <input id="cfgMaxResults" type="number" min="10" /></label>
+          <div class="toggle">
+            <label><input id="srcRss" type="checkbox" /> RSS feeds</label>
+            <label><input id="srcAdzuna" type="checkbox" /> Adzuna API</label>
+            <label><input id="srcJooble" type="checkbox" /> Jooble API</label>
+          </div>
+        </div>
+        <div class="toolbar">
+          <button id="saveConfig">Save settings</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Reminders</h2>
+        <p>
+          iPhone web push needs hosting + HTTPS, so this app exports calendar reminders instead.
+        </p>
+        <button id="exportIcs">Export reminders to Calendar (.ics)</button>
+        <div id="reminders" class="stack"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Install this app to your home screen for quick access.</p>
+    </footer>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
